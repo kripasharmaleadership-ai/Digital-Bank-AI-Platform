@@ -49,10 +49,14 @@ Each area has a clear route layer, service layer, and placeholder domain/reposit
 
 - `backend/app/api/` versioned routes and health endpoints
 - `backend/app/core/` configuration, logging, and error handling
-- `backend/app/modules/` enterprise-style feature boundaries
+- `backend/app/modules/` enterprise-style feature boundaries for banking domains
 - `backend/app/ml/` model contracts, feature pipeline hooks, registry, and monitoring
 - `backend/tests/` backend test scaffold
-- `frontend/` React dashboard scaffold
+- `frontend/src/app/` application shell, router, and providers
+- `frontend/src/components/` reusable shell, navigation, and common UI pieces
+- `frontend/src/domains/` Customer, Credit, Fraud, ML Operations, and System screens
+- `frontend/src/services/api/` typed API layer with mock-backed responses
+- `frontend/src/mocks/` synthetic banking data for the UI
 - `ml/` notebooks, datasets, experiments, and pipeline folders
 - `infrastructure/` Docker, Kubernetes, and monitoring manifests
 - `docs/` architecture and ADR documentation
@@ -64,6 +68,18 @@ Each area has a clear route layer, service layer, and placeholder domain/reposit
 - Keep placeholder implementations clearly labeled
 - Avoid hidden magic and unnecessary frameworks
 - Make each chapter’s additions easy to trace in the file tree
+
+## Frontend Layout
+
+The unified frontend is organized as a single banking workspace with:
+
+- a persistent app shell
+- nested navigation groups
+- route-based domain pages
+- shared common components for cards, tables, alerts, and states
+- mock-backed API services that can later point to the FastAPI backend
+
+The frontend only covers the banking product. There are no healthcare modules in this repository.
 
 ## Future Module Areas
 
