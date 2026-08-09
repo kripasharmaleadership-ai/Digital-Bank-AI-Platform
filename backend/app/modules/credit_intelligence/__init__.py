@@ -1,0 +1,1 @@
+"""Credit intelligence module boundary."""

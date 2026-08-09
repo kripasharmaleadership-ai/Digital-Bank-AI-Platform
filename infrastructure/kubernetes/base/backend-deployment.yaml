@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: digital-bank-ai-platform-backend
+  namespace: digital-bank-ai-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: digital-bank-ai-platform-backend
+  template:
+    metadata:
+      labels:
+        app: digital-bank-ai-platform-backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/example/digital-bank-ai-platform-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: digital-bank-ai-platform-config
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /live
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi

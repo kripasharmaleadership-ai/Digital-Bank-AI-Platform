@@ -1,0 +1,1 @@
+from app.services.credit_service import CreditService as CreditIntelligenceService

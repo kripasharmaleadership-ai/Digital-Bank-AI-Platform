@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: digital-bank-ai-platform-frontend
+  namespace: digital-bank-ai-platform
+spec:
+  type: ClusterIP
+  selector:
+    app: digital-bank-ai-platform-frontend
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP

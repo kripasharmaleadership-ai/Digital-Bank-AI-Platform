@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.python-version
+.env
+.env.*
+!/.env.example
+build/
+dist/
+*.egg-info/
+*.sqlite3
+*.db
+backend/.venv/
+backend/.pytest_cache/
+backend/.ruff_cache/
+backend/.mypy_cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+frontend/dist/
+frontend/node_modules/
+frontend/.eslintcache
+frontend/coverage/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ML / experiment artifacts
+ml/experiments/*
+!ml/experiments/.gitkeep
+ml/models/*
+!ml/models/.gitkeep
+ml/datasets/*
+!ml/datasets/.gitkeep
+ml/notebooks/*.ipynb_checkpoints/
+
+# Infrastructure outputs
+*.tfstate
+*.tfstate.*
+infrastructure/**/kubeconfig*
+
+# Infrastructure
+*.log

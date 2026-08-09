@@ -1,0 +1,18 @@
+name: Deploy Staging
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push image tags
+        run: echo "Build and push staging images using GitHub Secrets"
+      - name: Apply Kubernetes manifests
+        run: echo "kubectl apply -k infrastructure/kubernetes/overlays/staging"

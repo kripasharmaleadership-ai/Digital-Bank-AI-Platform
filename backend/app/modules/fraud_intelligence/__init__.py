@@ -1,0 +1,1 @@
+"""Fraud intelligence module boundary."""
