@@ -36,3 +36,12 @@ export const customerSegmentOptions = [
   'Traditional Banking Customers',
   'Dormant Customers',
 ]
+
+export const customerSegmentMock = {
+  assignedSegment: 'Digital-First Professionals',
+  description: 'High engagement, multiple products, and strong mobile banking adoption.',
+  characteristics: ['Age band: 30-45', 'Product depth: High', 'Digital usage: Strong'],
+  engagementLevel: 'High',
+  productUsage: 'Checking, Savings, Mobile Banking, Wealth Insights',
+  suggestedAction: 'Introduce premium offers and monitor product expansion opportunities.',
+}

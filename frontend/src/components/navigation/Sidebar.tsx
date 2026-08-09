@@ -1,30 +1,23 @@
-import { NavLink } from 'react-router-dom'
-import { navigationGroups } from './navigationConfig'
+import { Link, NavLink } from 'react-router-dom'
+import type { ModuleDef } from './moduleConfig'
 
-export function Sidebar() {
+export function Sidebar({ module }: { module: ModuleDef }) {
   return (
-    <aside className="sidebar" aria-label="Primary navigation">
-      <div className="sidebar-brand">
-        <div className="brand-mark">DB</div>
-        <div>
-          <strong>Digital Bank</strong>
-          <span>AI Platform</span>
-        </div>
+    <aside className={`sidebar accent-${module.accent}`} aria-label={`${module.label} navigation`}>
+      <Link to="/dashboard" className="sidebar-back">
+        &larr; All modules
+      </Link>
+      <div className="sidebar-module">
+        <div className="module-chip">{module.shortCode}</div>
+        <strong>{module.label}</strong>
       </div>
-      <div className="sidebar-scroll">
-        {navigationGroups.map((group) => (
-          <details key={group.label} className="nav-group" open>
-            <summary>{group.label}</summary>
-            <nav>
-              {group.items.map((item) => (
-                <NavLink key={item.to} to={item.to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-          </details>
+      <nav className="sidebar-nav">
+        {module.pages.map((page) => (
+          <NavLink key={page.to} to={page.to} className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+            {page.label}
+          </NavLink>
         ))}
-      </div>
+      </nav>
     </aside>
   )
 }

@@ -1,4 +1,4 @@
-import { creditRiskMock } from '../../mocks/credit'
+import { creditRiskMock, explainabilityMock, riskScoreBreakdownMock } from '../../mocks/credit'
 
 export type CreditRiskRequest = {
   annualIncome: number
@@ -14,4 +14,12 @@ export type CreditRiskRequest = {
 export function predictCreditRisk(_payload: CreditRiskRequest) {
   void _payload
   return Promise.resolve({ data: creditRiskMock })
+}
+
+export function getRiskScore() {
+  return Promise.resolve({ data: riskScoreBreakdownMock })
+}
+
+export function getExplainability() {
+  return Promise.resolve({ data: explainabilityMock })
 }

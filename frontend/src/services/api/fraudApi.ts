@@ -1,4 +1,4 @@
-import { fraudDetectionMock } from '../../mocks/fraud'
+import { fraudDebugMock, fraudDetectionMock, fraudEvaluationMock, thresholdMock } from '../../mocks/fraud'
 
 export type FraudDetectionRequest = {
   transactionAmount: number
@@ -17,5 +17,13 @@ export function predictFraud(_payload: FraudDetectionRequest) {
 }
 
 export function getFraudMetrics() {
-  return Promise.resolve({ data: { status: 'mocked' } })
+  return Promise.resolve({ data: thresholdMock })
+}
+
+export function getEvaluation() {
+  return Promise.resolve({ data: fraudEvaluationMock })
+}
+
+export function getDebugging() {
+  return Promise.resolve({ data: fraudDebugMock })
 }

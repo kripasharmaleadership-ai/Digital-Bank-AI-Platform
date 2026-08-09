@@ -1,4 +1,4 @@
-import { customerProfileMock, churnPredictionMock } from '../../mocks/customers'
+import { customerProfileMock, churnPredictionMock, customerSegmentMock } from '../../mocks/customers'
 
 export type ChurnRequest = {
   accountTenure: number
@@ -23,4 +23,8 @@ export function getCustomerProfile(customerId: string) {
 export function predictChurn(_payload: ChurnRequest) {
   void _payload
   return Promise.resolve({ data: churnPredictionMock })
+}
+
+export function getSegmentation() {
+  return Promise.resolve({ data: customerSegmentMock })
 }
