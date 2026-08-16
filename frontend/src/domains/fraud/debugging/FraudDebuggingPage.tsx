@@ -5,6 +5,7 @@ import { AlertBanner } from '../../../components/common/AlertBanner'
 import { LoadingState } from '../../../components/common/LoadingState'
 import { ErrorState } from '../../../components/common/ErrorState'
 import { CapabilityGate } from '../../../components/common/CapabilityGate'
+import { AlertTriangleIcon } from '../../../components/icons/AlertTriangleIcon'
 import { bookCapabilities } from '../../../config/bookCapabilities'
 import { getDebugging } from '../../../services/api/fraudApi'
 
@@ -24,18 +25,43 @@ export function FraudDebuggingPage() {
             <section className="panel two-column-grid">
               <div>
                 <SectionHeader title="Recent Model Alerts" />
-                <ul>{debugInfo.alerts.map((item) => <li key={item}>{item}</li>)}</ul>
+                <ul className="alert-list">
+                  {debugInfo.alerts.map((item) => (
+                    <li key={item} className="alert-list-item tone-warning">
+                      <AlertTriangleIcon size={15} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div>
                 <SectionHeader title="Recent Production Incidents" />
-                <ul>{debugInfo.incidents.map((item) => <li key={item}>{item}</li>)}</ul>
+                <ul className="incident-timeline">
+                  {debugInfo.incidents.map((item) => (
+                    <li key={item} className="incident-timeline-item">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </section>
             <section className="panel two-column-grid">
-              <div><SectionHeader title="Data Quality Alerts" /><p>Merchant category completeness below threshold.</p></div>
-              <div><SectionHeader title="Feature Drift" /><p>Moderate drift observed in location_risk and merchant_category.</p></div>
-              <div><SectionHeader title="Prediction Drift" /><p>Prediction distribution stable with no major shift.</p></div>
-              <div><SectionHeader title="API Errors" /><p>Minor timeout burst resolved by retry policy.</p></div>
+              <div>
+                <SectionHeader title="Data Quality Alerts" />
+                <p>Merchant category completeness below threshold.</p>
+              </div>
+              <div>
+                <SectionHeader title="Feature Drift" />
+                <p>Moderate drift observed in location_risk and merchant_category.</p>
+              </div>
+              <div>
+                <SectionHeader title="Prediction Drift" />
+                <p>Prediction distribution stable with no major shift.</p>
+              </div>
+              <div>
+                <SectionHeader title="API Errors" />
+                <p>Minor timeout burst resolved by retry policy.</p>
+              </div>
             </section>
           </>
         ) : null}

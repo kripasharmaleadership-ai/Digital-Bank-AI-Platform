@@ -26,7 +26,11 @@ export const churnPredictionMock: ChurnPredictionResult = {
   riskCategory: 'LOW',
   recommendation: 'Maintain engagement and monitor product depth.',
   modelVersion: 'placeholder-churn-v1',
-  topDrivers: ['Stable app usage', 'Multiple products', 'Low complaint count'],
+  topDrivers: [
+    { label: 'Stable app usage', impact: -0.14 },
+    { label: 'Multiple products', impact: -0.09 },
+    { label: 'Low complaint count', impact: -0.05 },
+  ],
 }
 
 export const customerSegmentOptions = [

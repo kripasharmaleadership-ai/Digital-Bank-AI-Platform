@@ -19,12 +19,19 @@ export type CustomerProfile = {
   riskIndicators: string[]
 }
 
+export type WeightedFactor = {
+  label: string
+  // Signed contribution to the predicted risk: negative reduces risk (favorable),
+  // positive increases it (unfavorable). Magnitude drives the TornadoChart bar length.
+  impact: number
+}
+
 export type ChurnPredictionResult = {
   probability: number
   riskCategory: 'LOW' | 'MEDIUM' | 'HIGH'
   recommendation: string
   modelVersion: string
-  topDrivers: string[]
+  topDrivers: WeightedFactor[]
 }
 
 export type CreditRiskResult = {
@@ -32,7 +39,7 @@ export type CreditRiskResult = {
   riskLevel: 'LOW' | 'MEDIUM' | 'HIGH'
   recommendation: string
   modelVersion: string
-  topRiskFactors: string[]
+  topRiskFactors: WeightedFactor[]
 }
 
 export type FraudPredictionResult = {
@@ -40,7 +47,7 @@ export type FraudPredictionResult = {
   decision: 'ALLOW' | 'REVIEW' | 'BLOCK'
   threshold: number
   modelVersion: string
-  topRiskSignals: string[]
+  topRiskSignals: WeightedFactor[]
 }
 
 export type MetricCardDatum = {

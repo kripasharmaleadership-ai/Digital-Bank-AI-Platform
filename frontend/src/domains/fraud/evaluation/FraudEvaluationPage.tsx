@@ -2,10 +2,14 @@ import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../../../components/navigation/PageHeader'
 import { SectionHeader } from '../../../components/common/SectionHeader'
 import { DataTable } from '../../../components/common/DataTable'
+import { MetricCard } from '../../../components/common/MetricCard'
+import { StatusBadge } from '../../../components/common/StatusBadge'
 import { LoadingState } from '../../../components/common/LoadingState'
 import { ErrorState } from '../../../components/common/ErrorState'
 import { CapabilityGate } from '../../../components/common/CapabilityGate'
+import { ConfusionMatrix } from '../../../components/charts/ConfusionMatrix'
 import { bookCapabilities } from '../../../config/bookCapabilities'
+import { toneForStatusWord } from '../../../utils/statusTone'
 import { getEvaluation } from '../../../services/api/fraudApi'
 
 const metricLabels: Record<string, string> = {
@@ -30,34 +34,35 @@ export function FraudEvaluationPage() {
         {isError ? <ErrorState title="Evaluation unavailable" message="We could not load fraud evaluation metrics. Please try again." /> : null}
         {evaluation ? (
           <>
-            <section className="panel stats-grid">
+            <section className="metrics-grid">
               {Object.entries(evaluation.summary).map(([key, value]) => (
-                <div key={key} className="metric-card">
-                  <span>{metricLabels[key] ?? key}</span>
-                  <strong>{value}</strong>
-                </div>
+                <MetricCard key={key} label={metricLabels[key] ?? key} value={String(value)} />
               ))}
             </section>
             <section className="panel">
               <SectionHeader title="Model Comparison" />
               <DataTable
                 columns={[
-                  { header: 'Model', render: (row) => row.model },
-                  { header: 'Version', render: (row) => row.version },
-                  { header: 'Precision', render: (row) => row.precision },
-                  { header: 'Recall', render: (row) => row.recall },
-                  { header: 'PR-AUC', render: (row) => row.prAuc },
+                  { header: 'Model', render: (row) => row.model, sortValue: (row) => row.model },
+                  { header: 'Version', render: (row) => row.version, sortValue: (row) => row.version },
+                  { header: 'Precision', render: (row) => row.precision, sortValue: (row) => row.precision, align: 'right' },
+                  { header: 'Recall', render: (row) => row.recall, sortValue: (row) => row.recall, align: 'right' },
+                  { header: 'PR-AUC', render: (row) => row.prAuc, sortValue: (row) => row.prAuc, align: 'right' },
                   { header: 'Business Cost', render: (row) => row.businessCost },
-                  { header: 'Status', render: (row) => row.status },
+                  { header: 'Status', render: (row) => <StatusBadge label={row.status} tone={toneForStatusWord(row.status)} />, sortValue: (row) => row.status },
                 ]}
                 rows={evaluation.comparisonRows}
+                getRowKey={(row) => `${row.model}-${row.version}`}
               />
             </section>
             <section className="panel">
-              <SectionHeader title="Confusion Matrix" description="Placeholder area for future charting or matrix rendering." />
-              <div className="confusion-matrix">
-                <div>TP</div><div>FP</div><div>FN</div><div>TN</div>
-              </div>
+              <SectionHeader title="Confusion Matrix" description="At the current production decision threshold." />
+              <ConfusionMatrix
+                truePositive={evaluation.confusionMatrix.truePositive}
+                falsePositive={evaluation.confusionMatrix.falsePositive}
+                falseNegative={evaluation.confusionMatrix.falseNegative}
+                trueNegative={evaluation.confusionMatrix.trueNegative}
+              />
             </section>
           </>
         ) : null}

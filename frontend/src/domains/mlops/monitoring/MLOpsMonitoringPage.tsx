@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../../../components/navigation/PageHeader'
 import { SectionHeader } from '../../../components/common/SectionHeader'
+import { MetricCard } from '../../../components/common/MetricCard'
 import { LoadingState } from '../../../components/common/LoadingState'
 import { ErrorState } from '../../../components/common/ErrorState'
 import { CapabilityGate } from '../../../components/common/CapabilityGate'
@@ -20,14 +21,20 @@ export function MLOpsMonitoringPage() {
         {monitoring ? (
           <>
             <section className="metrics-grid">
-              <article className="metric-card"><span>Predictions Today</span><strong>{monitoring.predictionsToday}</strong></article>
-              <article className="metric-card"><span>Error Rate</span><strong>{monitoring.errorRate}</strong></article>
-              <article className="metric-card"><span>p95 Prediction Latency</span><strong>{monitoring.p95Latency}</strong></article>
-              <article className="metric-card"><span>Model Health</span><strong>{monitoring.modelHealth}</strong></article>
+              <MetricCard label="Predictions Today" value={monitoring.predictionsToday.toLocaleString()} trend={monitoring.predictionsHistory} />
+              <MetricCard label="Error Rate" value={monitoring.errorRate} trend={monitoring.errorRateHistory} tone="warning" />
+              <MetricCard label="p95 Prediction Latency" value={monitoring.p95Latency} trend={monitoring.latencyHistory} />
+              <MetricCard label="Model Health" value={monitoring.modelHealth} tone="success" />
             </section>
             <section className="panel">
               <SectionHeader title="Recent Alerts" />
-              <ul>{monitoring.recentAlerts.map((item) => <li key={item}>{item}</li>)}</ul>
+              <ul className="alert-list">
+                {monitoring.recentAlerts.map((item) => (
+                  <li key={item} className="alert-list-item">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </section>
           </>
         ) : null}

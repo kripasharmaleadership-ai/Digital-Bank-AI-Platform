@@ -8,7 +8,9 @@ export function Sidebar({ module }: { module: ModuleDef }) {
         &larr; All modules
       </Link>
       <div className="sidebar-module">
-        <div className="module-chip">{module.shortCode}</div>
+        <div className="module-chip">
+          <module.icon size={20} />
+        </div>
         <strong>{module.label}</strong>
       </div>
       <nav className="sidebar-nav">

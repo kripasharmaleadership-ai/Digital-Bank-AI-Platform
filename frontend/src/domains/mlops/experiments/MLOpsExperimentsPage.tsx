@@ -19,14 +19,16 @@ export function MLOpsExperimentsPage() {
         {data ? (
           <section className="panel">
             <DataTable
+              filterable
+              getRowKey={(row) => row.runId}
               columns={[
-                { header: 'Experiment Name', render: (row) => row.experimentName },
-                { header: 'Run ID', render: (row) => row.runId },
-                { header: 'Model', render: (row) => row.model },
+                { header: 'Experiment Name', render: (row) => row.experimentName, sortValue: (row) => row.experimentName },
+                { header: 'Run ID', render: (row) => row.runId, sortValue: (row) => row.runId },
+                { header: 'Model', render: (row) => row.model, sortValue: (row) => row.model },
                 { header: 'Dataset Version', render: (row) => row.datasetVersion },
                 { header: 'Parameters', render: (row) => row.parameters },
                 { header: 'Metric', render: (row) => row.metric },
-                { header: 'Created At', render: (row) => row.createdAt },
+                { header: 'Created At', render: (row) => row.createdAt, sortValue: (row) => row.createdAt },
               ]}
               rows={data.data.experiments}
             />

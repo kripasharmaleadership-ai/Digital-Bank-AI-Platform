@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../../../components/navigation/PageHeader'
 import { SectionHeader } from '../../../components/common/SectionHeader'
-import { DataTable } from '../../../components/common/DataTable'
+import { StatusBadge } from '../../../components/common/StatusBadge'
 import { LoadingState } from '../../../components/common/LoadingState'
 import { ErrorState } from '../../../components/common/ErrorState'
 import { CapabilityGate } from '../../../components/common/CapabilityGate'
+import { TornadoChart } from '../../../components/charts/TornadoChart'
 import { bookCapabilities } from '../../../config/bookCapabilities'
 import { getExplainability } from '../../../services/api/creditApi'
 
@@ -29,22 +30,28 @@ export function CreditExplainabilityPage() {
               </div>
               <div>
                 <SectionHeader title="Top Positive Factors" />
-                <ul>{explanation.topPositiveFactors.map((item) => <li key={item}>{item}</li>)}</ul>
+                <div className="factor-chip-list">
+                  {explanation.topPositiveFactors.map((item) => (
+                    <StatusBadge key={item} label={item} tone="success" />
+                  ))}
+                </div>
               </div>
             </section>
             <section className="panel two-column-grid">
               <div>
                 <SectionHeader title="Top Negative Factors" />
-                <ul>{explanation.topNegativeFactors.map((item) => <li key={item}>{item}</li>)}</ul>
+                <div className="factor-chip-list">
+                  {explanation.topNegativeFactors.map((item) => (
+                    <StatusBadge key={item} label={item} tone="error" />
+                  ))}
+                </div>
               </div>
               <div>
-                <SectionHeader title="Feature Contribution Placeholders" />
-                <DataTable
-                  columns={[
-                    { header: 'Feature', render: (row) => row.feature },
-                    { header: 'Contribution', render: (row) => row.contribution },
-                  ]}
-                  rows={explanation.featureContributions}
+                <SectionHeader title="Feature Contributions" description="Positive values push toward approval; negative values push away from it." />
+                <TornadoChart
+                  data={explanation.featureContributions.map((item) => ({ label: item.feature, value: item.contribution }))}
+                  positiveTone="success"
+                  negativeTone="error"
                 />
               </div>
             </section>

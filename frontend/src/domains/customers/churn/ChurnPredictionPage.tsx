@@ -1,12 +1,16 @@
-import { FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { PageHeader } from '../../../components/navigation/PageHeader'
 import { SectionHeader } from '../../../components/common/SectionHeader'
 import { PredictionResultCard } from '../../../components/common/PredictionResultCard'
 import { RiskBadge } from '../../../components/common/RiskBadge'
 import { ErrorState } from '../../../components/common/ErrorState'
+import { ConfirmationDialog } from '../../../components/common/ConfirmationDialog'
 import { NumberField, type NumberFieldSpec } from '../../../components/forms/NumberField'
+import { RadialGauge } from '../../../components/charts/RadialGauge'
+import { TornadoChart } from '../../../components/charts/TornadoChart'
 import { predictChurn } from '../../../services/api/customerApi'
+import { useToast } from '../../../app/providers/ToastProvider'
 
 const fields: NumberFieldSpec[] = [
   { name: 'accountTenure', label: 'Account Tenure (months)', defaultValue: 36, min: 0, step: 1 },
@@ -20,7 +24,14 @@ const fields: NumberFieldSpec[] = [
 ]
 
 export function ChurnPredictionPage() {
-  const mutation = useMutation({ mutationFn: predictChurn })
+  const { showToast } = useToast()
+  const formRef = useRef<HTMLFormElement>(null)
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false)
+  const mutation = useMutation({
+    mutationFn: predictChurn,
+    onSuccess: () => showToast('success', 'Churn prediction generated'),
+    onError: () => showToast('error', 'Could not generate a churn prediction'),
+  })
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -44,12 +55,22 @@ export function ChurnPredictionPage() {
       <PageHeader title="Churn Prediction" description="Mock prediction form for future retention model integration." />
       <section className="panel">
         <SectionHeader title="Prediction Inputs" description="All values are synthetic and used only for the learning scaffold." />
-        <form className="form-grid" onSubmit={handleSubmit} onReset={() => mutation.reset()}>
+        <form
+          ref={formRef}
+          className="form-grid"
+          onSubmit={handleSubmit}
+          onReset={(event) => {
+            event.preventDefault()
+            setConfirmResetOpen(true)
+          }}
+        >
           {fields.map((field) => (
             <NumberField key={field.name} {...field} />
           ))}
           <div className="form-actions">
-            <button type="reset" className="secondary-button">Reset</button>
+            <button type="reset" className="secondary-button">
+              Reset
+            </button>
             <button type="submit" disabled={mutation.isPending}>
               {mutation.isPending ? 'Predicting...' : 'Predict Churn'}
             </button>
@@ -63,14 +84,30 @@ export function ChurnPredictionPage() {
         <PredictionResultCard
           title="Churn Result"
           items={[
-            { label: 'Churn Probability', value: result.probability },
+            { label: 'Churn Probability', value: <RadialGauge value={result.probability} label="Probability" size={110} strokeWidth={10} /> },
             { label: 'Risk Category', value: <RiskBadge level={result.riskCategory} /> },
             { label: 'Recommendation', value: result.recommendation },
             { label: 'Model Version', value: result.modelVersion },
-            { label: 'Top Drivers', value: result.topDrivers.join(', ') },
+            {
+              label: 'Top Drivers',
+              value: <TornadoChart data={result.topDrivers.map((driver) => ({ label: driver.label, value: driver.impact }))} />,
+            },
           ]}
         />
       ) : null}
+      <ConfirmationDialog
+        open={confirmResetOpen}
+        title="Reset the form?"
+        description="This clears every field back to its default value and the current prediction result."
+        confirmLabel="Reset"
+        tone="danger"
+        onConfirm={() => {
+          formRef.current?.reset()
+          mutation.reset()
+          setConfirmResetOpen(false)
+        }}
+        onCancel={() => setConfirmResetOpen(false)}
+      />
     </div>
   )
 }

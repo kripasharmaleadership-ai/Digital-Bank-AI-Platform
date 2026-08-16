@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../../../components/navigation/PageHeader'
-import { SectionHeader } from '../../../components/common/SectionHeader'
+import { MetricCard } from '../../../components/common/MetricCard'
 import { LoadingState } from '../../../components/common/LoadingState'
 import { ErrorState } from '../../../components/common/ErrorState'
 import { CapabilityGate } from '../../../components/common/CapabilityGate'
@@ -18,11 +18,11 @@ export function PlatformHealthPage() {
         {isPending ? <LoadingState label="Loading platform health" /> : null}
         {isError ? <ErrorState title="Platform health unavailable" message="We could not load system health data. Please try again." /> : null}
         {health ? (
-          <section className="panel two-column-grid">
-            <div><SectionHeader title="Status" /><p>{health.modelHealth}</p></div>
-            <div><SectionHeader title="Latency" /><p>{health.p95Latency}</p></div>
-            <div><SectionHeader title="Error Rate" /><p>{health.errorRate}</p></div>
-            <div><SectionHeader title="Predictions Today" /><p>{health.predictionsToday}</p></div>
+          <section className="stats-grid">
+            <MetricCard label="Status" value={health.modelHealth} tone="success" />
+            <MetricCard label="Latency" value={health.p95Latency} trend={health.latencyHistory} />
+            <MetricCard label="Error Rate" value={health.errorRate} trend={health.errorRateHistory} tone="warning" />
+            <MetricCard label="Predictions Today" value={health.predictionsToday.toLocaleString()} trend={health.predictionsHistory} />
           </section>
         ) : null}
       </CapabilityGate>

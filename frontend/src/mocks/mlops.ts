@@ -27,6 +27,9 @@ export const monitoringMock = {
   modelHealth: 'Healthy',
   predictionDistribution: [32, 41, 27],
   recentAlerts: ['Latency within target', 'One retry burst detected'],
+  predictionsHistory: [9800, 10200, 10650, 11100, 10800, 11400, 11900, 12100, 11800, 12300, 12150, 12480],
+  errorRateHistory: [0.31, 0.28, 0.24, 0.26, 0.22, 0.2, 0.19, 0.21, 0.18, 0.17, 0.19, 0.18],
+  latencyHistory: [168, 161, 155, 158, 150, 147, 145, 149, 144, 141, 143, 142],
 }
 
 export const driftMock = {

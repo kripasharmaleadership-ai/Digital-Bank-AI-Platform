@@ -1,10 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { PageHeader } from '../../../components/navigation/PageHeader'
 import { SectionHeader } from '../../../components/common/SectionHeader'
+import { StatusBadge } from '../../../components/common/StatusBadge'
 import { LoadingState } from '../../../components/common/LoadingState'
 import { ErrorState } from '../../../components/common/ErrorState'
 import { CapabilityGate } from '../../../components/common/CapabilityGate'
 import { bookCapabilities } from '../../../config/bookCapabilities'
+import { toneForStatusWord } from '../../../utils/statusTone'
 import { getDrift } from '../../../services/api/mlopsApi'
 
 export function MLOpsDriftPage() {
@@ -20,12 +22,27 @@ export function MLOpsDriftPage() {
         {drift ? (
           <>
             <section className="panel two-column-grid">
-              <div><SectionHeader title="Feature Drift" /><p>{drift.featureDrift}</p></div>
-              <div><SectionHeader title="Prediction Drift" /><p>{drift.predictionDrift}</p></div>
-              <div><SectionHeader title="Data Quality Changes" /><p>{drift.dataQualityChanges}</p></div>
-              <div><SectionHeader title="Drift Severity" /><p>{drift.driftSeverity}</p></div>
+              <div>
+                <SectionHeader title="Feature Drift" />
+                <StatusBadge label={drift.featureDrift} tone={toneForStatusWord(drift.featureDrift)} />
+              </div>
+              <div>
+                <SectionHeader title="Prediction Drift" />
+                <StatusBadge label={drift.predictionDrift} tone={toneForStatusWord(drift.predictionDrift)} />
+              </div>
+              <div>
+                <SectionHeader title="Data Quality Changes" />
+                <StatusBadge label={drift.dataQualityChanges} tone={toneForStatusWord(drift.dataQualityChanges)} />
+              </div>
+              <div>
+                <SectionHeader title="Drift Severity" />
+                <StatusBadge label={drift.driftSeverity} tone={toneForStatusWord(drift.driftSeverity)} />
+              </div>
             </section>
-            <section className="panel"><SectionHeader title="Last Checked" /><p>{drift.lastChecked}</p></section>
+            <section className="panel">
+              <SectionHeader title="Last Checked" />
+              <p>{drift.lastChecked}</p>
+            </section>
           </>
         ) : null}
       </CapabilityGate>

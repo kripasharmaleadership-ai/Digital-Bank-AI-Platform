@@ -1,12 +1,18 @@
+import { RadialGauge } from '../charts/RadialGauge'
+import { toneForGoodness } from '../../utils/tone'
+
 export function RiskScoreCard({ score, breakdown }: { score: number; breakdown: Array<{ label: string; value: number }> }) {
   return (
     <section className="panel">
       <h3>Risk Score</h3>
       <div className="score-card">
-        <div className="score-circle">
-          <strong>{score}</strong>
-          <span>Composite</span>
-        </div>
+        <RadialGauge
+          value={score}
+          max={100}
+          label="Composite"
+          tone={toneForGoodness(score / 100)}
+          formatValue={(value) => Math.round(value).toString()}
+        />
         <div className="score-breakdown">
           {breakdown.map((item) => (
             <div key={item.label} className="score-row">

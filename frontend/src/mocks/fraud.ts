@@ -5,7 +5,11 @@ export const fraudDetectionMock: FraudPredictionResult = {
   decision: 'ALLOW',
   threshold: 0.62,
   modelVersion: 'placeholder-fraud-v1',
-  topRiskSignals: ['Known device', 'Low velocity', 'Account age above threshold'],
+  topRiskSignals: [
+    { label: 'Known device', impact: -0.12 },
+    { label: 'Low velocity', impact: -0.07 },
+    { label: 'Account age above threshold', impact: -0.05 },
+  ],
 }
 
 export const thresholdMock = {
@@ -31,6 +35,13 @@ export const fraudEvaluationMock = {
     { model: 'digital-bank-fraud-v1', version: '1.0.0', precision: 0.91, recall: 0.74, prAuc: 0.89, businessCost: '$12,400', status: 'Production' },
     { model: 'digital-bank-fraud-v0', version: '0.9.0', precision: 0.88, recall: 0.71, prAuc: 0.85, businessCost: '$14,200', status: 'Archived' },
   ],
+  // Illustrative counts consistent with the precision/recall above (740/(740+68)=0.92, 740/(740+260)=0.74)
+  confusionMatrix: {
+    truePositive: 740,
+    falsePositive: 68,
+    falseNegative: 260,
+    trueNegative: 8932,
+  },
 }
 
 export const fraudDebugMock = {
