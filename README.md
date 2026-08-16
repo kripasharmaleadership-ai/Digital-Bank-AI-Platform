@@ -52,8 +52,8 @@ Each area has a clear route layer, service layer, and placeholder domain/reposit
 - `backend/app/modules/` enterprise-style feature boundaries for banking domains
 - `backend/app/ml/` model contracts, feature pipeline hooks, registry, and monitoring
 - `backend/tests/` backend test scaffold
-- `frontend/src/app/` application shell, router, and providers
-- `frontend/src/components/` reusable shell, navigation, and common UI pieces
+- `frontend/src/app/` application shell, router, and providers (including the toast provider)
+- `frontend/src/components/` reusable shell, navigation, and common UI pieces, plus `charts/` (gauges, sparklines, tornado chart, confusion matrix, threshold slider) and `icons/` (inline SVG icon set)
 - `frontend/src/domains/` Customer, Credit, Fraud, ML Operations, and System screens
 - `frontend/src/services/api/` typed API layer with mock-backed responses
 - `frontend/src/mocks/` synthetic banking data for the UI
@@ -73,10 +73,11 @@ Each area has a clear route layer, service layer, and placeholder domain/reposit
 
 The unified frontend is organized as a single banking workspace with:
 
-- a persistent app shell
+- a persistent app shell with an icon-based module sidebar and a top bar with working notification/profile menus
 - nested navigation groups
 - route-based domain pages
-- shared common components for cards, tables, alerts, and states
+- a small design-token system (spacing, type, radius, shadow, motion) layered on the existing color/accent tokens
+- shared interactive components: radial gauges, sparklines, a tornado chart, a confusion-matrix heatmap, an interactive threshold slider, a sortable/filterable data table, toasts, dropdowns, and a confirmation dialog
 - mock-backed API services that can later point to the FastAPI backend
 
 The frontend only covers the banking product. There are no healthcare modules in this repository.
